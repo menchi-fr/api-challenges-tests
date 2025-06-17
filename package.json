@@ -1,0 +1,29 @@
+{
+  "name": "api-challenges-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:api": "npx playwright test --grep @api",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:get": "npx playwright test --grep @get",
+    "test:post": "npx playwright test --grep @post",
+    "test:put": "npx playwright test --grep @put",
+    "test:patch": "npx playwright test --grep @patch",
+    "test:delete": "npx playwright test --grep @delete",
+    "test:negative": "npx playwright test --grep @negative",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "Daria Foldvari",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@faker-js/faker": "^9.8.0",
+    "@playwright/test": "^1.53.0"
+  }
+}
