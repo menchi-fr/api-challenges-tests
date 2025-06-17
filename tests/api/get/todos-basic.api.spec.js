@@ -205,4 +205,37 @@ test.describe('TODO API - Базовые GET тесты', () => {
 
     console.log(`✅ Фильтрация работает: ${completedBody.todos.length} завершенных, ${incompleteBody.todos.length} незавершенных`);
   });
+  /**
+   * Тест #8: GET /todo (404) - Проверка неправильного эндпоинта (singular вместо plural)
+   * 
+   * Этот тест проверяет официальный challenge #04 из API Challenges:
+   * "Issue a GET request on the `/todo` end point should 404 because nouns should be plural"
+   */
+  test('04 - GET /todo (404) not plural - Неправильный эндпоинт', async () => {
+    test.info().annotations.push({ 
+      type: 'tag', 
+      description: '@get @todo @negative @404 @official' 
+    });
+
+    // === ACT ===
+    // Делаем запрос к /todo вместо /todos (singular вместо plural)
+    const response = await todoController.request.get(CONFIG.ENDPOINTS.TODO_SINGULAR, {
+      headers: {
+        [CONFIG.HEADERS.CHALLENGER]: challengerController.getChallengerToken(),
+        [CONFIG.HEADERS.ACCEPT]: CONFIG.CONTENT_TYPES.JSON,
+      }
+    });
+
+    // === ASSERT ===
+    // 1. HTTP статус код должен быть 404
+    expect(response.status()).toBe(CONFIG.STATUS_CODES.NOT_FOUND);
+
+    // 2. Проверяем что это именно ошибка из-за неправильного эндпоинта
+    const responseBody = await response.json();
+    expect(responseBody).toHaveProperty('errorMessages');
+    expect(Array.isArray(responseBody.errorMessages)).toBe(true);
+
+    console.log('✅ GET /todo корректно возвращает 404 - эндпоинт должен быть plural (/todos)');
+    console.log(`📋 Ошибка: ${responseBody.errorMessages[0]}`);
+  });
 });
