@@ -7,14 +7,6 @@ npx playwright install
 # Запустить все тесты:
 npm test
 
-# Запустить тесты по типам:
-npm run test:get     # GET тесты
-npm run test:post    # POST тесты
-npm run test:put     # PUT тесты
-npm run test:delete  # DELETE тесты
-npm run test:patch   # PATCH тесты
-
 # Дополнительные команды
 npm run test:ui          # UI режим
-npm run test:negative    # Негативные тесты
 npm run report
